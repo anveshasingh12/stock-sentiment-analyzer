@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Financial News Sentiment</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .headline {
+            background: #fff;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .result {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>📰 Latest Financial News</h2>
+
+    {% for headline in headlines %}
+    <div class="headline">
+        <p><strong>{{ headline }}</strong></p>
+        <form onsubmit="predictSentiment(event, '{{ headline }}')">
+            <button type="submit">Predict Sentiment</button>
+        </form>
+        <div class="result" id="result-{{ loop.index }}"></div>
+    </div>
+    {% endfor %}
+
+    <script>
+        function predictSentiment(event, text) {
+            event.preventDefault();
+            const resultDiv = event.target.nextElementSibling;
+
+            fetch("/predict_from_headline", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams({ headline_text: text })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.sentiment) {
+                    resultDiv.innerHTML = `Sentiment: <span style="color:#2563eb">${data.sentiment}</span> | Confidence: ${data.confidence}%`;
+                } else {
+                    resultDiv.innerHTML = "Error: Could not analyze sentiment.";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

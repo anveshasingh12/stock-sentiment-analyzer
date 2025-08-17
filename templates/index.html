@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>📊 Stock News Sentiment Analyzer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        form {
+            width: 100%;
+            max-width: 600px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            resize: vertical;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f1f5f9;
+            max-width: 600px;
+        }
+
+        .news-link {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .news-link a {
+            text-decoration: none;
+            color: #1d4ed8;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .news-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Stock News Sentiment Analyzer</h1>
+    <form action="/predict" method="POST">
+        <label for="user_input"><strong>Paste Stock-Related News Headline:</strong></label><br><br>
+        <textarea id="user_input" name="user_input" rows="4" required></textarea><br>
+        <button type="submit">🔍 Analyze Sentiment</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <strong>Predicted Sentiment:</strong> {{ prediction }} <br>
+        <strong>Confidence:</strong> {{ confidence | round(2) }}
+    </div>
+    {% elif error %}
+    <div class="result" style="color: red;">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="news-link">
+        <p>📰 <a href="/news">Latest Financial Headlines</a></p>
+    </div>
+</body>
+</html>
